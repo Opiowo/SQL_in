@@ -90,7 +90,7 @@ export function buildValuesClause(text: string, options: SqlValuesOptions): stri
 
 	const tuples = rows.map(columns => `(${columns.map(column => quoteValue(column, options.quoteStyle)).join(',')})`);
 
-	return `values(\n${tuples.join(',\n')}\n)`;
+	return `(values\n${tuples.join(',\n')}\n)`;
 }
 
 interface QuoteStyleItem extends vscode.QuickPickItem {

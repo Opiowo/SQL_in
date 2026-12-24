@@ -34,7 +34,7 @@ C
 ```
 becomes
 ```
-values(
+(values
 ('A'),
 ('B'),
 ('C')
@@ -49,7 +49,7 @@ C	3
 ```
 becomes
 ```
-values(
+(values
 ('A','1'),
 ('B','2'),
 ('C','3')

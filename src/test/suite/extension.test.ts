@@ -112,7 +112,7 @@ suite('buildValuesClause', () => {
 			removeDuplicates: false,
 			delimiter: '\t',
 		});
-		assert.strictEqual(result, "values(\n('A'),\n('B'),\n('C')\n)");
+		assert.strictEqual(result, "(values\n('A'),\n('B'),\n('C')\n)");
 	});
 
 	test('formats a multi-column, delimiter-separated list', () => {
@@ -123,7 +123,7 @@ suite('buildValuesClause', () => {
 			removeDuplicates: false,
 			delimiter: '\t',
 		});
-		assert.strictEqual(result, "values(\n('A','1'),\n('B','2'),\n('C','3')\n)");
+		assert.strictEqual(result, "(values\n('A','1'),\n('B','2'),\n('C','3')\n)");
 	});
 
 	test('respects a custom delimiter', () => {
@@ -134,7 +134,7 @@ suite('buildValuesClause', () => {
 			removeDuplicates: false,
 			delimiter: ',',
 		});
-		assert.strictEqual(result, 'values(\n(A,1),\n(B,2)\n)');
+		assert.strictEqual(result, '(values\n(A,1),\n(B,2)\n)');
 	});
 
 	test('trims each column independently', () => {
@@ -145,7 +145,7 @@ suite('buildValuesClause', () => {
 			removeDuplicates: false,
 			delimiter: '\t',
 		});
-		assert.strictEqual(result, 'values(\n(A,1),\n(B,2)\n)');
+		assert.strictEqual(result, '(values\n(A,1),\n(B,2)\n)');
 	});
 
 	test('skips empty rows', () => {
@@ -156,7 +156,7 @@ suite('buildValuesClause', () => {
 			removeDuplicates: false,
 			delimiter: '\t',
 		});
-		assert.strictEqual(result, 'values(\n(A,1),\n(B,2)\n)');
+		assert.strictEqual(result, '(values\n(A,1),\n(B,2)\n)');
 	});
 
 	test('removes duplicate rows keeping the first occurrence', () => {
@@ -167,7 +167,7 @@ suite('buildValuesClause', () => {
 			removeDuplicates: true,
 			delimiter: '\t',
 		});
-		assert.strictEqual(result, 'values(\n(A,1),\n(B,2)\n)');
+		assert.strictEqual(result, '(values\n(A,1),\n(B,2)\n)');
 	});
 });
 
